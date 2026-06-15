@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meus Filmes Favoritos</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar">
+    <div class="navbar__left">
+      <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="#" class="logo">
+        <svg class="logo__icon" viewBox="0 0 90 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="28" height="20" rx="5" fill="#FF0000"/>
+          <polygon points="11,6 11,14 19,10" fill="white"/>
+        </svg>
+        <span class="logo__text">MeusFilmes</span>
+      </a>
+    </div>
+    <div class="navbar__center">
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Pesquisar filmes..." aria-label="Pesquisar filmes" />
+        <button class="search-btn" id="searchBtn" aria-label="Buscar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="navbar__right">
+      <button class="icon-btn" aria-label="Notificações">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+      </button>
+      <div class="avatar">G</div>
+    </div>
+  </header>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <nav class="sidebar__nav">
+      <a href="#" class="sidebar__item active">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        <span>Início</span>
+      </a>
+      <a href="#" class="sidebar__item">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+        <span>Em Destaque</span>
+      </a>
+      <a href="#" class="sidebar__item">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8 12.5v-9l6 4.5-6 4.5z"/></svg>
+        <span>Minha Lista</span>
+      </a>
+      <a href="#" class="sidebar__item">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        <span>Sobre</span>
+      </a>
+      <hr class="sidebar__divider" />
+      <p class="sidebar__section-title">Categorias</p>
+      <a href="#" class="sidebar__item" data-filter="animacao">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 1 0 0 18A9 9 0 0 0 12 3zm0 16a7 7 0 1 1 0-14A7 7 0 0 1 12 19zm-1-9h2v5h-2zm0-3h2v2h-2z"/></svg>
+        <span>Animação</span>
+      </a>
+      <a href="#" class="sidebar__item" data-filter="aventura">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/></svg>
+        <span>Aventura</span>
+      </a>
+      <a href="#" class="sidebar__item" data-filter="terror">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5 5 0 1 0 0 10A5 5 0 0 0 12 2zm0 12c-5.33 0-8 2.67-8 4v2h16v-2c0-1.33-2.67-4-8-4z"/></svg>
+        <span>Terror</span>
+      </a>
+      <a href="#" class="sidebar__item" data-filter="fantasia">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.5 2C6.81 2 3 5.81 3 10.5S6.81 19 11.5 19h.5v3c4.86-2.34 8-7 8-11.5C20 5.81 16.19 2 11.5 2zm1 14.5h-2v-2h2v2zm0-4h-2c0-3.25 3-3 3-5 0-1.1-.9-2-2-2s-2 .9-2 2h-2c0-2.21 1.79-4 4-4s4 1.79 4 4c0 2.5-3 2.75-3 5z"/></svg>
+        <span>Fantasia</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+  <main class="main-content" id="mainContent">
+
+    <!-- MODAL DO PLAYER -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal">
+        <div class="modal__header">
+          <h2 class="modal__title" id="modalTitle">Título do Filme</h2>
+          <button class="modal__close" id="modalClose" aria-label="Fechar">&#x2715;</button>
+        </div>
+        <div class="modal__player">
+          <iframe
+            id="movieIframe"
+            src=""
+            title="Player de Filme"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="modal__info">
+          <p class="modal__description" id="modalDescription"></p>
+          <div class="modal__meta" id="modalMeta"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BANNER DESTAQUE -->
+    <section class="hero" id="heroSection">
+      <div class="hero__overlay"></div>
+      <img src="https://upload.wikimedia.org/wikipedia/en/3/3d/Coraline_poster.jpg" alt="Coraline e o Mundo Secreto" class="hero__bg" id="heroBg" />
+      <div class="hero__content">
+        <span class="hero__badge">Em Destaque</span>
+        <h1 class="hero__title" id="heroTitle">Coraline e o Mundo Secreto</h1>
+        <p class="hero__desc" id="heroDesc">
+          Uma menina descobre uma porta secreta em sua nova casa que leva a um mundo paralelo aparentemente perfeito — mas com um segredo sombrio por trás de seus olhos de botão.
+        </p>
+        <div class="hero__actions">
+          <button class="btn btn--primary" id="heroPlayBtn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+            Assistir
+          </button>
+          <button class="btn btn--secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            Mais Informações
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTROS DE CATEGORIA -->
+    <section class="filters-section">
+      <div class="filters">
+        <button class="filter-chip active" data-filter="todos">Todos</button>
+        <button class="filter-chip" data-filter="animacao">Animação</button>
+        <button class="filter-chip" data-filter="aventura">Aventura</button>
+        <button class="filter-chip" data-filter="terror">Terror</button>
+        <button class="filter-chip" data-filter="fantasia">Fantasia</button>
+        <button class="filter-chip" data-filter="drama">Drama</button>
+        <button class="filter-chip" data-filter="acao">Ação</button>
+      </div>
+    </section>
+
+    <!-- GRADE DE FILMES -->
+    <section class="movies-section">
+      <h2 class="section-title">Meus Filmes Favoritos</h2>
+      <div class="movies-grid" id="moviesGrid">
+        <!-- Cards gerados via JavaScript -->
+      </div>
+      <p class="no-results hidden" id="noResults">Nenhum filme encontrado para esta pesquisa.</p>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
